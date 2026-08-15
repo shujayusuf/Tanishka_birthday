@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tanishka | A Special Birthday Surprise ✨</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: {
+                            50: '#FFF9FA',
+                            100: '#FDF2F4',
+                            200: '#FCE7F3',
+                            300: '#FBCFE8',
+                            400: '#F472B6',
+                            500: '#EC4899',
+                        },
+                        rose: {
+                            300: '#FDA4AF',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        burgundy: {
+                            700: '#9F1239',
+                            800: '#881337',
+                            900: '#4C0519',
+                        },
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FAF5EF',
+                            200: '#F5EBE1',
+                        }
+                    },
+                    fontFamily: {
+                        handwriting: ['Caveat', 'cursive'],
+                        romantic: ['Sacramento', 'cursive'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'float-medium': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'sparkle-twist': 'sparkleTwist 3s ease-in-out infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 15px rgba(244, 63, 94, 0.4))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 25px rgba(244, 63, 94, 0.8))' },
+                        },
+                        sparkleTwist: {
+                            '0%, 100%': { transform: 'scale(1) rotate(0deg)', opacity: '0.8' },
+                            '50%': { transform: 'scale(1.2) rotate(180deg)', opacity: '1' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '14%': { transform: 'scale(1.15)' },
+                            '28%': { transform: 'scale(1)' },
+                            '42%': { transform: 'scale(1.15)' },
+                            '70%': { transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- React & ReactDOM & Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Paper Texture Overlay */
+        .paper-texture {
+            background-color: #FFFDF9;
+            background-image: radial-gradient(#F43F5E 0.4px, transparent 0.4px), radial-gradient(#881337 0.4px, #FFFDF9 0.4px);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            background-opacity: 0.03;
+        }
+
+        /* Romantic Ambient Glow Background */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(253, 164, 175, 0.25), rgba(253, 242, 244, 0.95) 70%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF2F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDA4AF;
+            border-radius: 9999px;
+        }
+
+        /* Realistic Wax Seal Gradient */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #E11D48, #881337 80%);
+            box-shadow: 0 4px 15px rgba(136, 19, 55, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Polaroid Photo Shadows & Tape */
+        .polaroid-card {
+            background: #FFFFFF;
+            box-shadow: 0 10px 30px -5px rgba(136, 19, 55, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(1deg) scale(1.02);
+            box-shadow: 0 20px 35px -5px rgba(136, 19, 55, 0.25);
+        }
+
+        .washi-tape {
+            background: rgba(253, 164, 175, 0.45);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255, 255, 255, 0.6);
+            border-right: 2px dashed rgba(255, 255, 255, 0.6);
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 253, 249, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 164, 175, 0.3);
+        }
+
+        /* Candle Flame animation */
+        .flame {
+            width: 14px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #FFD700 0%, #FF4500 60%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.1s ease-in infinite alternate;
+            box-shadow: 0 0 15px #FF8C00, 0 0 25px #FF4500;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Canvas full screen overlay */
+        #effectsCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="bg-blush-50 text-burgundy-900 font-sans antialiased selection:bg-rose-300 selection:text-burgundy-900 overflow-x-hidden">
+    <canvas id="effectsCanvas"></canvas>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // CONFIGURATION SECTION - Easy to customize everything!
+        const CONFIG = {
+            recipientName: "Tanishka",
+            senderName: "Shuja",
+            birthdayDate: "August 16th",
+            welcomeTitle: "Hey you...",
+            welcomeSubtitle: "I made something special just for you ✨",
+            letterContent: `Dearest Tanishka,
+
+Happy Birthday my prettiest girl! 🌸
+
+You are the most precious gift life has ever given me. You are the one I will always yearn for, and no matter what happens, babe, I will always be there for you.
+
+Shuja ❤️`,
+            polaroids: [
+                { id: 1, src: "4955.jpg", title: "My Prettiest Flower 🌸", caption: "That flower in your hair took my breath away.", date: "Sweet Moments" },
+                { id: 2, src: "4958.jpg", title: "My Favorite Kiss 💋", caption: "The world completely stopped right here.", date: "Unforgettable" },
+                { id: 3, src: "4959.jpg", title: "Cozy Cuddles 🧸", caption: "Your cheek against mine is my safest place.", date: "Pure Happiness" },
+                { id: 4, src: "4960.jpg", title: "Matching Smiles ✨", caption: "You look so adorably cute in glasses!", date: "Lazy Afternoons" },
+                { id: 5, src: "4961.jpg", title: "Star-Crossed Stars ⭐", caption: "Matching star clips in our hair. Cute core memory!", date: "Little Things" },
+                { id: 6, src: "4957.jpg", title: "With Love & Flowers 💐", caption: "Holding roses for the most gorgeous girl.", date: "Special Day" },
+                { id: 7, src: "4962.jpg", title: "Thumbs Up for Us 👍", caption: "Best duo in the entire world, hands down!", date: "Together Always" },
+                { id: 8, src: "4963.jpg", title: "Side by Side 👟", caption: "Every single step with you feels like home.", date: "Everyday Magic" },
+                { id: 9, src: "4952.jpg", title: "Photobooth Strip Vol. 1 📸", caption: "Three snapshots of pure love and laughter.", date: "Photobooth Fun" },
+                { id: 10, src: "4953.jpg", title: "Photobooth Strip Vol. 2 💕", caption: "Forever stealing kisses whenever I can.", date: "Memories" }
+            ],
+            reasons: [
+                "The way your eyes crinkle when you laugh really hard.",
+                "How ridiculously cute you look with flowers in your hair.",
+                "Your gentle touch and how warm your hugs feel.",
+                "How you look wearing glasses and your sweet smile.",
+                "The way you hold my arm when we walk together.",
+                "Your kindness towards everyone and your pure heart.",
+                "How you lean your head on my shoulder comfortably.",
+                "The way you make every ordinary moment feel magical.",
+                "Because being around you instantly calms my mind.",
+                "How you always make me feel like the luckiest person alive."
+            ],
+            coupons: [
+                { title: "Unlimited Hugs & Kisses Pass 🫂", desc: "Redeemable anytime, anywhere, with zero expiration date!" },
+                { title: "Late-Night Ice Cream & Treat Date 🍦", desc: "Your favorite dessert delivered or enjoyed together!" },
+                { title: "Pillow Fort & Movie Marathon 🎬", desc: "You pick all the movies, snacks & cuddles are on me!" },
+                { title: "One Free Argument Victory 👑", desc: "Instantly win any friendly debate, no questions asked!" }
+            ]
+        };
+
+        // Floating Background Particles (Hearts, Petals, Sparkles)
+        class ParticleEngine {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.particles = [];
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            spawnPetal() {
+                this.particles.push({
+                    x: Math.random() * this.canvas.width,
+                    y: -20,
+                    size: Math.random() * 8 + 6,
+                    speedY: Math.random() * 1.2 + 0.8,
+                    speedX: Math.sin(Math.random() * Math.PI) * 0.8,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 2,
+                    opacity: Math.random() * 0.5 + 0.5,
+                    color: Math.random() > 0.4 ? '#FDA4AF' : '#F472B6',
+                    type: Math.random() > 0.6 ? 'heart' : 'petal'
+                });
+            }
+
+            burstConfetti(x, y) {
+                const colors = ['#F43F5E', '#FDA4AF', '#FBCFE8', '#FFD700', '#E11D48'];
+                for (let i = 0; i < 40; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 8 + 3;
+                    this.particles.push({
+                        x: x || this.canvas.width / 2,
+                        y: y || this.canvas.height / 2,
+                        size: Math.random() * 6 + 4,
+                        speedX: Math.cos(angle) * speed,
+                        speedY: Math.sin(angle) * speed - 2,
+                        gravity: 0.15,
+                        rotation: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 10,
+                        opacity: 1,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        type: 'confetti',
+                        life: 120
+                    });
+                }
+            }
+
+            update() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                if (Math.random() < 0.15 && this.particles.length < 60) {
+                    this.spawnPetal();
+                }
+
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const p = this.particles[i];
+
+                    if (p.type === 'confetti') {
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+                        p.speedY += p.gravity;
+                        p.opacity -= 0.008;
+                        p.rotation += p.rotSpeed;
+
+                        if (p.opacity <= 0) {
+                            this.particles.splice(i, 1);
+                            continue;
+                        }
+
+                        this.ctx.save();
+                        this.ctx.translate(p.x, p.y);
+                        this.ctx.rotate((p.rotation * Math.PI) / 180);
+                        this.ctx.globalAlpha = p.opacity;
+                        this.ctx.fillStyle = p.color;
+                        this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                        this.ctx.restore();
+                    } else {
+                        p.y += p.speedY;
+                        p.x += Math.sin(p.y * 0.02) * 0.8;
+                        p.rotation += p.rotSpeed;
+
+                        if (p.y > this.canvas.height + 20) {
+                            this.particles.splice(i, 1);
+                            continue;
+                        }
+
+                        this.ctx.save();
+                        this.ctx.translate(p.x, p.y);
+                        this.ctx.rotate((p.rotation * Math.PI) / 180);
+                        this.ctx.globalAlpha = p.opacity;
+                        this.ctx.fillStyle = p.color;
+
+                        if (p.type === 'heart') {
+                            this.ctx.beginPath();
+                            const topCurveHeight = p.size * 0.3;
+                            this.ctx.moveTo(0, topCurveHeight);
+                            this.ctx.bezierCurveTo(0, 0, -p.size / 2, 0, -p.size / 2, topCurveHeight);
+                            this.ctx.bezierCurveTo(-p.size / 2, (p.size + topCurveHeight) / 2, 0, p.size, 0, p.size);
+                            this.ctx.bezierCurveTo(0, p.size, p.size / 2, (p.size + topCurveHeight) / 2, p.size / 2, topCurveHeight);
+                            this.ctx.bezierCurveTo(p.size / 2, 0, 0, 0, 0, topCurveHeight);
+                            this.ctx.closePath();
+                            this.ctx.fill();
+                        } else {
+                            // Petal shape
+                            this.ctx.beginPath();
+                            this.ctx.ellipse(0, 0, p.size / 2, p.size, Math.PI / 4, 0, 2 * Math.PI);
+                            this.ctx.fill();
+                        }
+                        this.ctx.restore();
+                    }
+                }
+            }
+        }
+
+        // Ambient Synthesizer for Dreamy Background Music
+        class AudioSynth {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.timer = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            }
+
+            playNote(freq, duration, delay = 0) {
+                if (!this.ctx || !this.isPlaying) return;
+                setTimeout(() => {
+                    try {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+                        gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.08, this.ctx.currentTime + 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + duration);
+                    } catch (e) {}
+                }, delay);
+            }
+
+            startMelody() {
+                this.init();
+                this.isPlaying = true;
+
+                // Simple dreamy pentatonic tune
+                const notes = [261.63, 329.63, 392.00, 440.00, 523.25, 659.25];
+                let index = 0;
+
+                const loop = () => {
+                    if (!this.isPlaying) return;
+                    const freq = notes[Math.floor(Math.random() * notes.length)];
+                    this.playNote(freq, 2.5);
+                    this.playNote(freq * 0.5, 3.5, 300);
+                    this.timer = setTimeout(loop, 1200 + Math.random() * 800);
+                };
+                loop();
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.timer) clearTimeout(this.timer);
+            }
+        }
+
+        const globalAudioSynth = new AudioSynth();
+        let globalParticleEngine = null;
+
+        // Cute SVG Cat Components
+        const CuteCat = ({ emotion = "happy", className = "w-24 h-24" }) => {
+            return (
+                <div className={`relative inline-block ${className} transition-transform duration-300 hover:scale-105`}>
+                    <svg viewBox="0 0 120 120" className="w-full h-full drop-shadow-md">
+                        {/* Ears */}
+                        <path d="M 30 45 L 20 15 L 48 30 Z" fill="#FCE7F3" stroke="#881337" strokeWidth="3" strokeLinejoin="round"/>
+                        <path d="M 33 42 L 25 20 L 45 32 Z" fill="#FDA4AF" />
+                        <path d="M 90 45 L 100 15 L 72 30 Z" fill="#FCE7F3" stroke="#881337" strokeWidth="3" strokeLinejoin="round"/>
+                        <path d="M 87 42 L 95 20 L 75 32 Z" fill="#FDA4AF" />
+                        
+                        {/* Head */}
+                        <ellipse cx="60" cy="55" rx="42" ry="32" fill="#FFFDF9" stroke="#881337" strokeWidth="3"/>
+                        
+                        {/* Cheeks */}
+                        <circle cx="34" cy="62" r="7" fill="#FDA4AF" opacity="0.6"/>
+                        <circle cx="86" cy="62" r="7" fill="#FDA4AF" opacity="0.6"/>
+                        
+                        {/* Eyes */}
+                        {emotion === "happy" && (
+                            <>
+                                <path d="M 40 52 Q 48 44 52 52" fill="none" stroke="#881337" strokeWidth="3.5" strokeLinecap="round"/>
+                                <path d="M 68 52 Q 72 44 80 52" fill="none" stroke="#881337" strokeWidth="3.5" strokeLinecap="round"/>
+                            </>
+                        )}
+                        {emotion === "love" && (
+                            <>
+                                <path d="M 42 50 C 42 45, 48 45, 48 50 C 48 55, 42 58, 42 60 C 42 58, 36 55, 36 50 C 36 45, 42 45, 42 50 Z" fill="#F43F5E"/>
+                                <path d="M 78 50 C 78 45, 84 45, 84 50 C 84 55, 78 58, 78 60 C 78 58, 72 55, 72 50 C 72 45, 78 45, 78 50 Z" fill="#F43F5E"/>
+                            </>
+                        )}
+                        {emotion === "shy" && (
+                            <>
+                                <ellipse cx="45" cy="52" rx="3" ry="4" fill="#881337"/>
+                                <ellipse cx="75" cy="52" rx="3" ry="4" fill="#881337"/>
+                            </>
+                        )}
+
+                        {/* Nose & Mouth */}
+                        <polygon points="60,58 56,55 64,55" fill="#F43F5E" />
+                        <path d="M 60 58 Q 55 65 50 62 M 60 58 Q 65 65 70 62" fill="none" stroke="#881337" strokeWidth="3" strokeLinecap="round"/>
+                        
+                        {/* Whiskers */}
+                        <line x1="18" y1="52" x2="32" y2="55" stroke="#881337" strokeWidth="2.5" strokeLinecap="round"/>
+                        <line x1="16" y1="62" x2="31" y2="61" stroke="#881337" strokeWidth="2.5" strokeLinecap="round"/>
+                        <line x1="102" y1="52" x2="88" y2="55" stroke="#881337" strokeWidth="2.5" strokeLinecap="round"/>
+                        <line x1="104" y1="62" x2="89" y2="61" stroke="#881337" strokeWidth="2.5" strokeLinecap="round"/>
+
+                        {/* Paws */}
+                        <ellipse cx="44" cy="85" rx="10" ry="8" fill="#FFFDF9" stroke="#881337" strokeWidth="3"/>
+                        <ellipse cx="76" cy="85" rx="10" ry="8" fill="#FFFDF9" stroke="#881337" strokeWidth="3"/>
+                    </svg>
+                </div>
+            );
+        };
+
+        // Main Birthday Surprise Application Component
+        const BirthdayApp = () => {
+            const [currentStep, setCurrentStep] = React.useState(1);
+            const [musicOn, setMusicOn] = React.useState(false);
+            
+            // Screen 1: Runaway button state
+            const [noBtnPos, setNoBtnPos] = React.useState({ x: 0, y: 0 });
+            const [noCount, setNoCount] = React.useState(0);
+            const noMessages = ["Are you sure? 🥺", "Nice try! 😸", "Nu-uh, click YES! 💕", "Can't catch me! 🐾", "You know you want to! ✨"];
+
+            // Screen 2: Candle state
+            const [isCandleBlown, setIsCandleBlown] = React.useState(false);
+
+            // Screen 3: Envelope state
+            const [isEnvelopeOpen, setIsEnvelopeOpen] = React.useState(false);
+
+            // Screen 5: Lightbox Polaroid modal
+            const [selectedPolaroid, setSelectedPolaroid] = React.useState(null);
+
+            // Screen 6: Reasons generator state
+            const [activeReasonIndex, setActiveReasonIndex] = React.useState(null);
+            const [sparkleHeartList, setSparkleHeartList] = React.useState([]);
+
+            // Screen 7: Gift Box state
+            const [isGiftOpened, setIsGiftOpened] = React.useState(false);
+
+            // Screen 8: Virtual Hug press state
+            const [hugProgress, setHugProgress] = React.useState(0);
+            const [isHoldingHug, setIsHoldingHug] = React.useState(false);
+            const hugIntervalRef = React.useRef(null);
+
+            // Canvas Engine Setup
+            React.useEffect(() => {
+                const canvas = document.getElementById('effectsCanvas');
+                if (canvas) {
+                    globalParticleEngine = new ParticleEngine(canvas);
+                    const render = () => {
+                        globalParticleEngine.update();
+                        requestAnimationFrame(render);
+                    };
+                    render();
+                }
+            }, []);
+
+            // Toggle Audio
+            const toggleMusic = () => {
+                if (musicOn) {
+                    globalAudioSynth.stop();
+                    setMusicOn(false);
+                } else {
+                    globalAudioSynth.startMelody();
+                    setMusicOn(true);
+                }
+            };
+
+            // Trigger Confetti Burst
+            const triggerConfetti = (e) => {
+                if (globalParticleEngine) {
+                    const x = e ? e.clientX : window.innerWidth / 2;
+                    const y = e ? e.clientY : window.innerHeight / 2;
+                    globalParticleEngine.burstConfetti(x, y);
+                }
+            };
+
+            // Runaway button handler
+            const handleNoHover = () => {
+                const randomX = (Math.random() - 0.5) * 220;
+                const randomY = (Math.random() - 0.5) * 160;
+                setNoBtnPos({ x: randomX, y: randomY });
+                setNoCount((prev) => (prev + 1) % noMessages.length);
+            };
+
+            // Handle Hug Press & Hold
+            const startHug = () => {
+                setIsHoldingHug(true);
+                hugIntervalRef.current = setInterval(() => {
+                    setHugProgress((prev) => {
+                        if (prev >= 100) {
+                            clearInterval(hugIntervalRef.current);
+                            triggerConfetti();
+                            return 100;
+                        }
+                        return prev + 4;
+                    });
+                }, 50);
+            };
+
+            const endHug = () => {
+                setIsHoldingHug(false);
+                if (hugIntervalRef.current) clearInterval(hugIntervalRef.current);
+                if (hugProgress < 100) {
+                    setHugProgress(0);
+                }
+            };
+
+            const nextStep = (e) => {
+                triggerConfetti(e);
+                setCurrentStep((prev) => Math.min(prev + 1, 8));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const prevStep = () => {
+                setCurrentStep((prev) => Math.max(prev - 1, 1));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const restartStory = () => {
+                setCurrentStep(1);
+                setIsCandleBlown(false);
+                setIsEnvelopeOpen(false);
+                setIsGiftOpened(false);
+                setHugProgress(0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            return (
+                <div className="min-h-screen paper-texture ambient-glow flex flex-col justify-between items-center relative pb-16 px-4">
+                    
+                    {/* Floating Music Control Toggle */}
+                    <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+                        <button 
+                            onClick={toggleMusic}
+                            className="glass-card px-4 py-2 rounded-full text-xs font-semibold text-burgundy-800 shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-2 border border-rose-300"
+                        >
+                            <span className={musicOn ? "animate-spin text-rose-500" : ""}>🎵</span>
+                            <span>{musicOn ? "Lo-Fi Music: ON ✨" : "Play Ambient Sound 🎶"}</span>
+                        </button>
+                    </div>
+
+                    {/* Header Progress Bar */}
+                    <header className="w-full max-w-xl pt-6 pb-2 text-center z-30">
+                        <div className="flex justify-between items-center mb-2 px-2 text-xs font-medium text-rose-600 tracking-wider uppercase">
+                            <span>Step {currentStep} of 8</span>
+                            <span>{CONFIG.recipientName}'s Birthday 💕</span>
+                        </div>
+                        <div className="w-full h-2 bg-rose-200/60 rounded-full overflow-hidden p-0.5 backdrop-blur-sm">
+                            <div 
+                                className="h-full bg-gradient-to-r from-rose-400 via-rose-500 to-burgundy-800 rounded-full transition-all duration-700 ease-out shadow-sm"
+                                style={{ width: `${(currentStep / 8) * 100}%` }}
+                            ></div>
+                        </div>
+                    </header>
+
+                    {/* Main Content Carousel / Dynamic Screen Router */}
+                    <main className="w-full max-w-lg my-auto pt-4 pb-8 z-30">
+                        
+                        {/* SCREEN 1: WELCOME & PLAYFUL QUESTION */}
+                        {currentStep === 1 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative overflow-hidden transition-all animate-float-slow">
+                                <div className="absolute top-3 right-3 opacity-20 text-4xl">✨</div>
+                                <div className="absolute bottom-3 left-3 opacity-20 text-4xl">🌸</div>
+
+                                <CuteCat emotion="happy" className="w-28 h-28 mx-auto mb-4" />
+
+                                <h2 className="font-romantic text-4xl sm:text-5xl text-burgundy-800 mb-2">
+                                    {CONFIG.welcomeTitle}
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-600 mb-6">
+                                    {CONFIG.welcomeSubtitle}
+                                </p>
+
+                                <div className="bg-blush-100/70 p-4 rounded-2xl mb-8 border border-rose-200">
+                                    <p className="text-sm sm:text-base text-burgundy-900 font-medium">
+                                        Are you ready to unlock your birthday surprise, <span className="font-bold text-rose-600">{CONFIG.recipientName}</span>? 💕
+                                    </p>
+                                </div>
+
+                                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[100px]">
+                                    <button
+                                        onClick={nextStep}
+                                        className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-500 to-burgundy-800 text-white font-bold rounded-2xl shadow-lg hover:shadow-rose-300/50 hover:scale-105 active:scale-95 transition-all text-base tracking-wide"
+                                    >
+                                        YES! Open Surprise ✨
+                                    </button>
+
+                                    <button
+                                        onMouseEnter={handleNoHover}
+                                        onClick={handleNoHover}
+                                        style={{
+                                            transform: `translate(${noBtnPos.x}px, ${noBtnPos.y}px)`,
+                                            transition: 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                                        }}
+                                        className="w-full sm:w-auto px-6 py-3.5 bg-cream-100 text-rose-600 border border-rose-300 font-semibold rounded-2xl shadow-sm text-sm"
+                                    >
+                                        {noCount > 0 ? noMessages[noCount] : "No way 😜"}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 2: BIRTHDAY CAKE & MAKE A WISH */}
+                        {currentStep === 2 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative">
+                                <span className="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-4">
+                                    🎂 Birthday Moment • {CONFIG.birthdayDate}
+                                </span>
+
+                                <h2 className="font-serif text-3xl sm:text-4xl text-burgundy-800 mb-2">
+                                    Make a Wish, {CONFIG.recipientName}! ✨
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-500 mb-6">
+                                    {isCandleBlown ? "Your wish is sent to the stars! 🌟" : "Tap the candle flame to blow it out!"}
+                                </p>
+
+                                {/* Interactive Birthday Cake */}
+                                <div className="my-8 flex justify-center items-center relative">
+                                    <div 
+                                        onClick={() => {
+                                            setIsCandleBlown(true);
+                                            triggerConfetti();
+                                        }}
+                                        className="cursor-pointer group flex flex-col items-center"
+                                    >
+                                        {/* Candle Flame */}
+                                        {!isCandleBlown ? (
+                                            <div className="flame mb-1 transition-transform group-hover:scale-125" />
+                                        ) : (
+                                            <div className="h-6 flex items-center text-xs text-slate-400 animate-pulse">
+                                                💨 ✨ 🌸
+                                            </div>
+                                        )}
+
+                                        {/* Candle Body */}
+                                        <div className="w-4 h-12 bg-gradient-to-b from-rose-300 to-rose-400 rounded-t-sm border border-rose-400 shadow-sm relative">
+                                            <div className="w-full h-1 bg-white opacity-40 top-2 relative"></div>
+                                        </div>
+
+                                        {/* Cake Tier 1 */}
+                                        <div className="w-36 h-14 bg-gradient-to-r from-blush-200 via-blush-300 to-blush-200 rounded-t-2xl border-t-4 border-white shadow-md flex justify-around items-center px-2">
+                                            <span className="text-xs">🌸</span>
+                                            <span className="text-xs">💖</span>
+                                            <span className="text-xs">🌸</span>
+                                        </div>
+
+                                        {/* Cake Tier 2 Base */}
+                                        <div className="w-48 h-16 bg-gradient-to-r from-rose-200 via-rose-300 to-rose-200 rounded-t-2xl border-t-4 border-white shadow-lg flex justify-around items-center px-4">
+                                            <span className="text-base">✨</span>
+                                            <span className="font-handwriting font-bold text-burgundy-800 text-xl">Tanishka</span>
+                                            <span className="text-base">✨</span>
+                                        </div>
+
+                                        {/* Plate */}
+                                        <div className="w-56 h-4 bg-cream-200 rounded-full border border-rose-300 shadow-md"></div>
+                                    </div>
+                                </div>
+
+                                <p className="text-xs text-rose-700/80 mb-6 italic">
+                                    {isCandleBlown ? "Click continue to open your letter below..." : "Tap the glowing flame to blow out the candle 🕯️"}
+                                </p>
+
+                                <button
+                                    onClick={nextStep}
+                                    disabled={!isCandleBlown}
+                                    className={`w-full py-3.5 rounded-2xl font-bold text-base transition-all shadow-lg ${
+                                        isCandleBlown 
+                                            ? "bg-gradient-to-r from-rose-500 to-burgundy-800 text-white hover:scale-105 active:scale-95" 
+                                            : "bg-rose-100 text-rose-300 cursor-not-allowed"
+                                    }`}
+                                >
+                                    {isCandleBlown ? "Continue to Next Surprise 💌" : "Blow Candle First 🎂"}
+                                </button>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 3: ANIMATED PINK ENVELOPE */}
+                        {currentStep === 3 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative">
+                                <CuteCat emotion="shy" className="w-20 h-20 mx-auto mb-2" />
+                                
+                                <h2 className="font-serif text-3xl text-burgundy-800 mb-1">
+                                    A Special Delivery ✉️
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-500 mb-6">
+                                    Tap the wax seal to unseal your love letter
+                                </p>
+
+                                {/* Animated Envelope Container */}
+                                <div className="my-6 flex justify-center">
+                                    <div 
+                                        onClick={() => {
+                                            setIsEnvelopeOpen(true);
+                                            triggerConfetti();
+                                        }}
+                                        className="relative w-72 h-48 bg-rose-200 rounded-2xl border-2 border-rose-300 shadow-xl cursor-pointer group transition-all duration-500 hover:scale-105 flex items-center justify-center overflow-hidden"
+                                    >
+                                        {/* Envelope Back Flap Design */}
+                                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-rose-300 to-rose-200"></div>
+
+                                        {/* Triangular Envelope Flap */}
+                                        <div 
+                                            className={`absolute top-0 left-0 w-0 h-0 border-l-[144px] border-l-transparent border-r-[144px] border-r-transparent border-t-[100px] border-t-rose-400 origin-top transition-transform duration-700 z-10 ${
+                                                isEnvelopeOpen ? 'rotate-x-180 -translate-y-full opacity-30' : ''
+                                            }`}
+                                        ></div>
+
+                                        {/* Letter sliding out effect */}
+                                        <div className={`absolute w-60 h-36 bg-cream-50 rounded-xl shadow-md border border-rose-200 p-4 transition-transform duration-700 z-0 flex flex-col justify-center items-center ${
+                                            isEnvelopeOpen ? '-translate-y-8 scale-105' : 'translate-y-4 opacity-50'
+                                        }`}>
+                                            <span className="font-handwriting text-2xl text-burgundy-800 font-bold">For Tanishka...</span>
+                                            <span className="text-xs text-rose-400 mt-1">Written with all my heart ❤️</span>
+                                        </div>
+
+                                        {/* Envelope Front Overlay Triangular Fold */}
+                                        <div className="absolute bottom-0 left-0 w-0 h-0 border-l-[144px] border-l-rose-300 border-r-[144px] border-r-rose-300 border-b-[80px] border-b-rose-400 z-20 pointer-events-none"></div>
+
+                                        {/* Wax Seal */}
+                                        {!isEnvelopeOpen && (
+                                            <div className="absolute z-30 wax-seal w-14 h-14 rounded-full flex items-center justify-center text-cream-50 font-romantic text-2xl font-bold tracking-tighter border-2 border-rose-200/40 group-hover:scale-110 transition-transform">
+                                                T+S
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <button
+                                    onClick={nextStep}
+                                    disabled={!isEnvelopeOpen}
+                                    className={`w-full py-3.5 rounded-2xl font-bold text-base transition-all shadow-lg mt-4 ${
+                                        isEnvelopeOpen 
+                                            ? "bg-gradient-to-r from-rose-500 to-burgundy-800 text-white hover:scale-105 active:scale-95" 
+                                            : "bg-rose-100 text-rose-300 cursor-not-allowed"
+                                    }`}
+                                >
+                                    {isEnvelopeOpen ? "Read Handwritten Letter 📖" : "Tap Wax Seal to Open 💌"}
+                                </button>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 4: HANDWRITTEN PERSONAL LETTER */}
+                        {currentStep === 4 && (
+                            <div className="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-200 relative text-left">
+                                <div className="flex justify-between items-center mb-4 border-b border-rose-200/60 pb-3">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-xl">🌸</span>
+                                        <span className="font-serif text-lg font-semibold text-burgundy-800">A Letter for Tanishka</span>
+                                    </div>
+                                    <span className="text-xs font-mono text-rose-500 bg-rose-100 px-2.5 py-1 rounded-full">August 16th</span>
+                                </div>
+
+                                <div className="bg-cream-50/90 rounded-2xl p-5 sm:p-6 border border-rose-200/70 shadow-inner my-4 relative overflow-hidden">
+                                    <div className="washi-tape absolute -top-2 left-8 w-20 h-6 rotate-[-2deg]"></div>
+                                    
+                                    <p className="font-handwriting text-2xl sm:text-3xl text-burgundy-900 leading-relaxed whitespace-pre-line">
+                                        {CONFIG.letterContent}
+                                    </p>
+                                </div>
+
+                                <div className="flex items-center justify-between mt-6">
+                                    <div className="flex items-center gap-2">
+                                        <CuteCat emotion="love" className="w-12 h-12" />
+                                        <span className="text-xs text-rose-600 font-medium">Forever yours</span>
+                                    </div>
+                                    <button
+                                        onClick={nextStep}
+                                        className="px-6 py-3 bg-gradient-to-r from-rose-500 to-burgundy-800 text-white font-bold rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all text-sm"
+                                    >
+                                        Our Memories Scrapbook 📸
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 5: SCRAPBOOK MEMORY SECTION */}
+                        {currentStep === 5 && (
+                            <div className="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-200 relative text-center">
+                                <span className="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-2">
+                                    📸 Scrapbook Gallery
+                                </span>
+                                <h2 className="font-serif text-3xl text-burgundy-800 mb-1">
+                                    Moments With You ✨
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-500 mb-6">
+                                    Click any polaroid to view full photo & note!
+                                </p>
+
+                                {/* Polaroid Grid */}
+                                <div className="grid grid-cols-2 gap-4 my-4 max-h-[420px] overflow-y-auto p-2">
+                                    {CONFIG.polaroids.map((item, idx) => (
+                                        <div 
+                                            key={item.id}
+                                            onClick={() => setSelectedPolaroid(item)}
+                                            className="polaroid-card p-2.5 rounded-lg cursor-pointer relative"
+                                            style={{ transform: `rotate(${(idx % 2 === 0 ? -2 : 2)}deg)` }}
+                                        >
+                                            <div className="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-4 z-10"></div>
+                                            <div className="w-full h-32 bg-rose-100 rounded overflow-hidden mb-2 relative group">
+                                                <img 
+                                                    src={item.src} 
+                                                    alt={item.title}
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                                    onError={(e) => {
+                                                        // Fallback placeholder if image path fails
+                                                        e.currentTarget.src = `https://placehold.co/400x400/FCE7F3/881337?text=${encodeURIComponent(item.title)}`;
+                                                    }}
+                                                />
+                                            </div>
+                                            <p className="font-handwriting font-bold text-lg text-burgundy-900 truncate">
+                                                {item.title}
+                                            </p>
+                                            <span className="text-[10px] text-rose-400 block">{item.date}</span>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <button
+                                    onClick={nextStep}
+                                    className="w-full py-3.5 bg-gradient-to-r from-rose-500 to-burgundy-800 text-white font-bold rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all text-base mt-4"
+                                >
+                                    Next: Why I Love You 💕
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Lightbox Modal for Polaroid Photo */}
+                        {selectedPolaroid && (
+                            <div className="fixed inset-0 z-50 bg-burgundy-900/60 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setSelectedPolaroid(null)}>
+                                <div className="polaroid-card max-w-sm w-full p-5 rounded-2xl bg-white text-center relative animate-float-slow" onClick={(e) => e.stopPropagation()}>
+                                    <button 
+                                        onClick={() => setSelectedPolaroid(null)}
+                                        className="absolute top-3 right-3 text-rose-400 hover:text-rose-600 font-bold text-xl"
+                                    >
+                                        ✕
+                                    </button>
+                                    <div className="w-full h-64 bg-rose-100 rounded-xl overflow-hidden mb-4 shadow-inner">
+                                        <img 
+                                            src={selectedPolaroid.src} 
+                                            alt={selectedPolaroid.title} 
+                                            className="w-full h-full object-cover"
+                                            onError={(e) => {
+                                                e.currentTarget.src = `https://placehold.co/400x400/FCE7F3/881337?text=${encodeURIComponent(selectedPolaroid.title)}`;
+                                            }}
+                                        />
+                                    </div>
+                                    <h3 className="font-handwriting text-3xl font-bold text-burgundy-900 mb-1">
+                                        {selectedPolaroid.title}
+                                    </h3>
+                                    <p className="font-sans text-sm text-rose-600 mb-3">
+                                        "{selectedPolaroid.caption}"
+                                    </p>
+                                    <span className="inline-block px-3 py-1 bg-blush-100 text-rose-500 text-xs rounded-full font-medium">
+                                        {selectedPolaroid.date}
+                                    </span>
+                                </div>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 6: ROMANTIC "I LOVE YOU" & REASONS GENERATOR */}
+                        {currentStep === 6 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative">
+                                <div className="inline-block p-4 rounded-full bg-rose-100/80 mb-4 animate-pulse-glow">
+                                    <span className="text-5xl">💖</span>
+                                </div>
+
+                                <h2 className="font-romantic text-5xl text-rose-600 mb-2 font-bold">
+                                    I Love You, Tanishka
+                                </h2>
+                                <p className="font-handwriting text-2xl text-burgundy-800 mb-6">
+                                    Here are just a few reasons why you mean the world to me:
+                                </p>
+
+                                {/* Reason Box Display */}
+                                <div className="bg-cream-50 p-6 rounded-2xl border border-rose-200 shadow-inner min-h-[120px] flex items-center justify-center mb-6">
+                                    <p className="font-handwriting text-2xl sm:text-3xl text-burgundy-900 leading-snug">
+                                        {activeReasonIndex !== null 
+                                            ? `"${CONFIG.reasons[activeReasonIndex]}"` 
+                                            : "Tap the button below to generate a sweet reason! ✨"}
+                                    </p>
+                                </div>
+
+                                <button
+                                    onClick={(e) => {
+                                        const nextIdx = activeReasonIndex === null ? 0 : (activeReasonIndex + 1) % CONFIG.reasons.length;
+                                        setActiveReasonIndex(nextIdx);
+                                        triggerConfetti(e);
+                                    }}
+                                    className="w-full py-3.5 bg-gradient-to-r from-rose-400 to-rose-600 text-white font-bold rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all text-base mb-4 flex items-center justify-center gap-2"
+                                >
+                                    <span>Tell Me Another Reason 💕</span>
+                                </button>
+
+                                <button
+                                    onClick={nextStep}
+                                    className="w-full py-3 bg-cream-100 text-burgundy-800 font-semibold rounded-2xl border border-rose-300 hover:bg-rose-100 transition-all text-sm"
+                                >
+                                    Open Birthday Gift Box 🎁
+                                </button>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 7: INTERACTIVE GIFT BOX & COUPONS */}
+                        {currentStep === 7 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative">
+                                <span className="inline-block px-3 py-1 bg-rose-100 text-rose-600 rounded-full text-xs font-bold mb-2">
+                                    🎁 Surprise Gift Box
+                                </span>
+                                <h2 className="font-serif text-3xl text-burgundy-800 mb-1">
+                                    For Birthday Girl Tanishka
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-500 mb-6">
+                                    {isGiftOpened ? "You unlocked custom Love Coupons! 🎉" : "Tap the gift box to unwrap!"}
+                                </p>
+
+                                {/* 3D Animated Gift Box */}
+                                {!isGiftOpened ? (
+                                    <div 
+                                        onClick={() => {
+                                            setIsGiftOpened(true);
+                                            triggerConfetti();
+                                        }}
+                                        className="my-8 cursor-pointer flex flex-col items-center justify-center group"
+                                    >
+                                        <div className="w-36 h-36 bg-gradient-to-br from-rose-400 to-burgundy-800 rounded-2xl shadow-2xl relative flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                            {/* Ribbon Horizontal */}
+                                            <div className="absolute w-full h-8 bg-amber-200 opacity-90 shadow-sm"></div>
+                                            {/* Ribbon Vertical */}
+                                            <div className="absolute h-full w-8 bg-amber-200 opacity-90 shadow-sm"></div>
+                                            {/* Bow */}
+                                            <div className="absolute -top-6 text-4xl animate-bounce">🎀</div>
+                                        </div>
+                                        <span className="text-xs text-rose-500 font-bold mt-4 animate-pulse">Tap Box to Open ✨</span>
+                                    </div>
+                                ) : (
+                                    <div className="my-6 space-y-3 max-h-[300px] overflow-y-auto p-1">
+                                        {CONFIG.coupons.map((coupon, i) => (
+                                            <div key={i} className="bg-cream-50 p-4 rounded-xl border-2 border-dashed border-rose-300 text-left shadow-sm hover:scale-[1.02] transition-transform">
+                                                <div className="flex justify-between items-center mb-1">
+                                                    <h4 className="font-bold text-burgundy-900 text-sm">{coupon.title}</h4>
+                                                    <span className="text-[10px] bg-rose-200 text-burgundy-800 px-2 py-0.5 rounded-full font-bold">REDEEMABLE</span>
+                                                </div>
+                                                <p className="text-xs text-rose-600 font-medium">{coupon.desc}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                <button
+                                    onClick={nextStep}
+                                    disabled={!isGiftOpened}
+                                    className={`w-full py-3.5 rounded-2xl font-bold text-base transition-all shadow-lg mt-2 ${
+                                        isGiftOpened 
+                                            ? "bg-gradient-to-r from-rose-500 to-burgundy-800 text-white hover:scale-105 active:scale-95" 
+                                            : "bg-rose-100 text-rose-300 cursor-not-allowed"
+                                    }`}
+                                >
+                                    {isGiftOpened ? "Final Surprise: Virtual Hug 🫂" : "Open Gift Box First 🎁"}
+                                </button>
+                            </div>
+                        )}
+
+                        {}
+                        {/* SCREEN 8: VIRTUAL HUG & EMOTIONAL FINALE */}
+                        {currentStep === 8 && (
+                            <div className="glass-card rounded-3xl p-8 text-center shadow-2xl border border-rose-200 relative">
+                                <CuteCat emotion="love" className="w-24 h-24 mx-auto mb-2 animate-bounce" />
+
+                                <h2 className="font-serif text-3xl sm:text-4xl text-burgundy-800 mb-1">
+                                    Sending You Huge Hugs 🫂
+                                </h2>
+                                <p className="font-handwriting text-2xl text-rose-500 mb-6">
+                                    Press and hold the button to fill up the hug meter!
+                                </p>
+
+                                {/* Hug Meter Progress Ring */}
+                                <div className="my-6 flex flex-col items-center">
+                                    <div className="w-40 h-40 rounded-full border-4 border-rose-200 flex items-center justify-center relative p-2 overflow-hidden shadow-inner">
+                                        <div 
+                                            className="absolute bottom-0 w-full bg-gradient-to-t from-rose-500 to-rose-400 transition-all duration-200"
+                                            style={{ height: `${hugProgress}%` }}
+                                        ></div>
+                                        <span className="relative z-10 font-bold text-2xl text-burgundy-900">
+                                            {hugProgress}% {hugProgress === 100 ? "❤️" : ""}
+                                        </span>
+                                    </div>
+
+                                    {/* Hold Down Button */}
+                                    {hugProgress < 100 ? (
+                                        <button
+                                            onMouseDown={startHug}
+                                            onMouseUp={endHug}
+                                            onTouchStart={startHug}
+                                            onTouchEnd={endHug}
+                                            className="mt-6 px-8 py-4 bg-gradient-to-r from-rose-500 to-burgundy-800 text-white font-bold rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all text-base select-none"
+                                        >
+                                            {isHoldingHug ? "Hugging Tanishka... 💕" : "PRESS & HOLD FOR VIRTUAL HUG 🫂"}
+                                        </button>
+                                    ) : (
+                                        <div className="mt-6 bg-cream-50 p-4 rounded-2xl border border-rose-300 animate-pulse">
+                                            <p className="font-handwriting text-2xl text-burgundy-900">
+                                                Warmest hug delivered straight to your heart! 💖
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Final Replay & Signature Section */}
+                                <div className="mt-8 pt-6 border-t border-rose-200">
+                                    <p className="font-romantic text-3xl text-burgundy-800 font-bold mb-2">
+                                        Made by Shuja with love ❤️
+                                    </p>
+                                    <p className="text-xs text-rose-500 mb-6">Happy Birthday Tanishka • August 16th ✨</p>
+
+                                    <button
+                                        onClick={restartStory}
+                                        className="px-6 py-3 bg-cream-100 text-burgundy-800 border border-rose-300 font-semibold rounded-2xl shadow-sm hover:bg-rose-100 active:scale-95 transition-all text-sm flex items-center justify-center gap-2 mx-auto"
+                                    >
+                                        <span>Replay the surprise ↻</span>
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+
+                    {/* Footer */}
+                    <footer className="w-full text-center text-xs text-rose-500/80 pt-4 z-30">
+                        Crafted with love for Tanishka's Special Day • August 16th
+                    </footer>
+
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<BirthdayApp />);
+    </script>
+</body>
+</html>
